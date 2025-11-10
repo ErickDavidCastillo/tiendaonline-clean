@@ -1,0 +1,128 @@
+/* Fondo con imagen y overlay para contraste */
+body {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url("../img/fondo.jpg") center/cover no-repeat fixed;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Títulos centrados y legibles */
+h1, h2 {
+    text-align: center;
+    color: #f0f0f0;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+/* Contenedores con fondo semitransparente */
+.login-container, .registro-container {
+    width: 400px;
+    margin: 60px auto;
+    background: rgba(28, 46, 90, 0.85);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    backdrop-filter: blur(2px);
+}
+
+/* Formularios */
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    color: #ffffff;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #f5f5f5;
+    color: #000;
+}
+
+/* Botón */
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* Enlaces */
+a {
+    color: #aeefff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Contenedor de productos en catálogo */
+.catalogo-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    justify-items: center;   /* centra cada tarjeta */
+    margin: 40px auto;
+    max-width: 1200px;
+}
+
+/* Tarjeta de producto */
+.producto-card {
+    background: rgba(255, 255, 255, 0.9);
+    color: #000;
+    border-radius: 10px;
+    padding: 15px;
+    width: 220px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.producto-card img {
+    max-width: 100%;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+/* Contenedor del carrito */
+.carrito-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* centra los productos verticalmente */
+    margin: 40px auto;
+    max-width: 800px;
+}
+
+/* Item del carrito */
+.carrito-item {
+    background: rgba(255, 255, 255, 0.9);
+    color: #000;
+    border-radius: 10px;
+    padding: 15px;
+    width: 90%;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}

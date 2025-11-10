@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - TIENDA ONLINE</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body style="background:
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+    url('{{ url_for('static', filename='img/fondo.jpg') }}') center/cover no-repeat fixed;">
+>
+    <div class="login-container">
+        <h1>TIENDA ONLINE</h1>
+        <h2>Iniciar sesión</h2>
+        <form method="POST">
+            <div class="form-group">
+                <label for="usuario">Usuario:</label>
+                <input type="text" name="usuario" id="usuario" required>
+            </div>
+            <div class="form-group">
+                <label for="contraseña">Contraseña:</label>
+                <input type="password" name="contraseña" id="contraseña" required>
+            </div>
+            <button type="submit">Entrar</button>
+        </form>
+        <p>¿No tienes cuenta? <a href="{{ url_for('auth.registro') }}">Regístrate aquí</a></p>
+        <p>¿Olvidaste tu clave? <a href="{{ url_for('auth.recuperar') }}">Recuperar acceso</a></p>
+    </div>
+</body>
+</html>

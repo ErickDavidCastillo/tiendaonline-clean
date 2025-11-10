@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo de productos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body style="background:
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+    url('{{ url_for('static', filename='img/fondo.jpg') }}') center/cover no-repeat fixed;">
+>
+   <header style="text-align: right;">
+    <span>Bienvenido, {{ session['usuario'] }}</span>
+    <a href="{{ url_for('producto.carrito') }}">🛒 Ver carrito</a>
+    {% if session['rol'] == 'admin' %}
+        <a href="{{ url_for('producto.admin') }}">⚙️ Panel de administración</a>
+    {% endif %}
+    <a href="{{ url_for('auth.logout') }}">Cerrar sesión</a>
+</header>
+
+    <h2 style="text-align: center; color: white;">Catálogo de productos</h2>
+
+ <div align="center">
+    {% for producto in productos %}
+        <div>
+            <h3>{{ producto.nombre }}</h3>
+            <img src="{{ url_for('static', filename=producto.imagen) }}" width="150" alt="{{ producto.nombre }}">
+            <p>Precio: ${{ producto.precio }}</p>
+            <a href="{{ url_for('producto.agregar', id=producto.id) }}">Añadir al carrito</a>
+        </div>
+        <br>
+    {% endfor %}
+</div>
+
+</body>
+</html>

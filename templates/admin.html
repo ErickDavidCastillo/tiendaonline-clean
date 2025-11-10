@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de administración</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url("{{ url_for('static', filename='img/fondo.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin: 0;
+            padding: 0;
+            color: white;
+        }
+
+        header {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            text-align: right;
+            font-size: 16px;
+        }
+
+        header span {
+            margin-right: 20px;
+        }
+
+        header a {
+            color: #00BFFF;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .admin-form {
+            max-width: 600px;
+            margin: 60px auto;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        .admin-form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .admin-form label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .admin-form input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .admin-form button {
+            display: block;
+            margin: 20px auto 10px auto;
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 180px;
+        }
+
+        .admin-form button:hover {
+            background-color: #218838;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 40px;
+            color: white;
+        }
+
+        .producto {
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 15px;
+            margin: 20px auto;
+            border-radius: 8px;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .producto img {
+            margin: 10px 0;
+        }
+
+        .producto a {
+            color: #d9534f;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .producto a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <span>Administrador: {{ session['usuario'] }}</span>
+        <a href="{{ url_for('auth.logout') }}">Cerrar sesión</a>
+    </header>
+
+    <div class="admin-form">
+        <h2>Agregar nuevo producto</h2>
+        <form method="POST">
+            <label>Nombre:</label>
+            <input type="text" name="nombre" required>
+            <label>Precio:</label>
+            <input type="number" step="0.01" name="precio" required>
+            <label>Nombre de imagen (ej: auriculares.jpg):</label>
+            <input type="text" name="imagen" required>
+            <button type="submit">Agregar producto</button>
+        </form>
+        <h2>Productos existentes</h2>
+    </div>
+
+    {% for producto in productos %}
+        <div class="producto">
+            <h3>{{ producto.nombre }}</h3>
+            <img src="{{ url_for('static', filename=producto.imagen) }}" width="100" style="display: block; margin: 10px auto;">
+            <p>Precio: ${{ producto.precio }}</p>
+            <a href="{{ url_for('producto.eliminar_producto', id=producto.id) }}" onclick="return confirm('¿Eliminar este producto?')">🗑️ Eliminar</a>
+        </div>
+    {% endfor %}
+</body>
+</html>
